@@ -3,7 +3,7 @@ import { Product } from '../interfaces/product';
 
 @Service()
 export class Products {
-  productlist: Product[] = [];
+  productlist = signal<Product[]>([]);
 
   productdetail = signal<Product>({
     name: 'n/a',
@@ -14,7 +14,7 @@ export class Products {
   });
 
   setProductDetailByName(name: string) {
-    let tmpProduct = this.productlist.find((product) => product.name == name);
+    let tmpProduct = this.productlist().find((product) => product.name == name);
     if (tmpProduct) this.productdetail.set(tmpProduct);
 
     setTimeout(() => {
@@ -23,7 +23,7 @@ export class Products {
   }
 
   constructor() {
-    this.productlist = [
+    this.productlist.set([
       {
         name: 'Gaming Maus',
         description:
@@ -72,6 +72,6 @@ export class Products {
         stock: 150,
         price: 59.95,
       },
-    ];
+    ]);
   }
 }

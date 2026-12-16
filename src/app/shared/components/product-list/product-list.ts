@@ -13,5 +13,5 @@ import { Products } from '../../services/products';
 export class ProductList {
   productService = inject(Products);
 
-  list = this.productService.productlist;
+  list = this.productService.productlist();
 }
